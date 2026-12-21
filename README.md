@@ -232,15 +232,6 @@ size of any effect.
    understanding.
 5. **Create and delete**, on the modified copy, with stale-read cases.
 
-## How this was built
-
-I built this over one day working with Claude Code as a pair programmer.
-Claude wrote most of the code and the first set of cases and proposed the two
-instruction-only fixes. The failure categories, the decision to move logic
-into the tools and its design, the request-log idea, the predictions in
-`docs/hypotheses.md`, and the findings and limits in this file are mine,
-worked out in discussion and checked against the data.
-
 ## Layout
 
 ```
