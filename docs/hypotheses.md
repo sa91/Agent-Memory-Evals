@@ -23,3 +23,22 @@ reason.
 
 **How it will be checked.** Per-case pass counts for the cases in each
 category, `tools` against `baseline`, and the count of rule violations.
+
+## Voice input (recorded 2026-12-21, after seeing the transcripts but before any spoken run was scored)
+
+Known at the time: clean synthetic speech had no entity errors in 28 clips;
+noisy speech had 8 in 28.
+
+**Prediction.** Spoken input produces more entity errors, and so:
+
+1. Under the original tools, tool calls fail or hit the wrong room.
+2. Under the `tools` variant, near-miss names are caught by fuzzy matching.
+   Names that are badly misheard still fail, but the user is asked to
+   confirm, so wrong writes stay low.
+3. Values are misheard as well as names: wrong temperatures, wrong ON/OFF.
+4. Every baseline failure category gets more frequent.
+
+**How it will be checked.** Task success typed against spoken on the same
+cases, for `baseline` and `tools`; success split by whether the transcript
+got the entities right; and wrong writes counted separately from runs where
+nothing was changed.
