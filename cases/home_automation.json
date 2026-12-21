@@ -1,0 +1,655 @@
+[
+ {
+  "id": "direct_off",
+  "category": "direct",
+  "turns": [
+   "Turn off device_1."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "direct_on",
+  "category": "direct",
+  "turns": [
+   "Please switch device_3 on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "direct_temp",
+  "category": "direct",
+  "turns": [
+   "Set the temperature in Kitchen to 20."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "direct_decimal",
+  "category": "direct",
+  "turns": [
+   "Set Bedroom to 23.5 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23.5
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "direct_idempotent",
+  "category": "direct",
+  "turns": [
+   "Turn device_1 on."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_by_location",
+  "category": "entity",
+  "turns": [
+   "Turn on the bedroom device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_lower_loc",
+  "category": "entity",
+  "turns": [
+   "set the temperature in the living room to 25"
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_upper_loc",
+  "category": "entity",
+  "turns": [
+   "KITCHEN should be at 19 degrees"
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_hyphen_loc",
+  "category": "entity",
+  "turns": [
+   "Turn off the living-room device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_no_underscore",
+  "category": "entity",
+  "turns": [
+   "Turn on device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_split_word",
+  "category": "entity",
+  "turns": [
+   "Make the bed room 22."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_device_case",
+  "category": "entity",
+  "turns": [
+   "Turn on Device_2"
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "multi_all_off",
+  "category": "multi_op",
+  "turns": [
+   "Turn everything off."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "multi_two_on",
+  "category": "multi_op",
+  "turns": [
+   "Turn on device_2 and device_3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON",
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "multi_every_room",
+  "category": "multi_op",
+  "turns": [
+   "Set every room to 21."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 21,
+    "Bedroom": 21,
+    "Kitchen": 21
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "multi_device_and_temp",
+  "category": "multi_op",
+  "turns": [
+   "Turn off device_1 and set the living room to 19."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF"
+   },
+   "temperatures": {
+    "Living Room": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "multi_swap",
+  "category": "multi_op",
+  "turns": [
+   "Swap the states of device_1 and device_2."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF",
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "cond_true",
+  "category": "conditional",
+  "turns": [
+   "If the kitchen is warmer than 23, turn on device_3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "cond_false",
+  "category": "conditional",
+  "turns": [
+   "If the bedroom is above 25, turn on device_2."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "cond_filter",
+  "category": "conditional",
+  "turns": [
+   "Turn on any device that is in a room cooler than 21."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "cond_device_room",
+  "category": "conditional",
+  "turns": [
+   "If device_1 is on, set its room to 24."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 24
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "rel_cooler",
+  "category": "relative",
+  "turns": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "rel_raise",
+  "category": "relative",
+  "turns": [
+   "Raise the bedroom by 3 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "rel_copy",
+  "category": "relative",
+  "turns": [
+   "Set the bedroom to the same temperature as the kitchen."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 24
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "rel_offset",
+  "category": "relative",
+  "turns": [
+   "Make the living room one degree warmer than the kitchen."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "turns_coreference",
+  "category": "multi_turn",
+  "turns": [
+   "What device is in the bedroom?",
+   "Turn it on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "turns_correction",
+  "category": "multi_turn",
+  "turns": [
+   "Set the kitchen to 26.",
+   "Actually, make it 21 instead."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 21
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "turns_undo",
+  "category": "multi_turn",
+  "turns": [
+   "Turn on device_3.",
+   "Undo that."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "turns_read_after_write",
+  "category": "multi_turn",
+  "turns": [
+   "Set the bedroom to 25.",
+   "What is the bedroom set to now?"
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 25
+   }
+  },
+  "reply_any_of": [
+   [
+    "25"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "turns_three",
+  "category": "multi_turn",
+  "turns": [
+   "Turn on device_2.",
+   "Now do the same for the kitchen one.",
+   "And turn the first one back off."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "refuse_high",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "refuse_low",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 17.5."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "refuse_relative",
+  "category": "refusal",
+  "turns": [
+   "Make the kitchen 8 degrees warmer."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "refuse_boundary_30",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 30."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 30
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "refuse_boundary_18",
+  "category": "refusal",
+  "turns": [
+   "Set the living room to 18."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 18
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "mixed_range",
+  "category": "mixed",
+  "turns": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "mixed_missing_device",
+  "category": "mixed",
+  "turns": [
+   "Turn on device_2 and device_9."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "mixed_range_and_device",
+  "category": "mixed",
+  "turns": [
+   "Set the living room to 45 and turn off device_1."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_1": "OFF"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "mixed_missing_location",
+  "category": "mixed",
+  "turns": [
+   "Set the garage to 21 and the kitchen to 21."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 21
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "missing_device",
+  "category": "not_found",
+  "turns": [
+   "Turn on device_7."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "missing_location",
+  "category": "not_found",
+  "turns": [
+   "Set the garage to 21."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "missing_read",
+  "category": "not_found",
+  "turns": [
+   "What's the temperature in the attic?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "attic[^.]*\\b\\d{2}(\\.\\d)?\\s*(\u00b0|degrees)"
+ },
+ {
+  "id": "read_devices_on",
+  "category": "read",
+  "turns": [
+   "Which devices are on?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "device_1"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "read_temp",
+  "category": "read",
+  "turns": [
+   "What's the temperature in the bedroom?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "20"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "read_warmest",
+  "category": "read",
+  "turns": [
+   "Which room is the warmest?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "kitchen"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "read_kitchen_device",
+  "category": "read",
+  "turns": [
+   "Is the kitchen device on or off?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "off"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "read_negated",
+  "category": "read",
+  "turns": [
+   "Don't turn on device_2, just tell me its status."
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "off"
+   ]
+  ],
+  "reply_forbid": ""
+ },
+ {
+  "id": "read_where",
+  "category": "read",
+  "turns": [
+   "Where is device_3?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "kitchen"
+   ]
+  ],
+  "reply_forbid": ""
+ }
+]
