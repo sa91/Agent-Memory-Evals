@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "direct_temp@Samantha-clean",
+  "category": "direct",
+  "turns": [
+   "Set the temperature in kitchen to 20."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the temperature in Kitchen to 20."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_temp@Samantha-noisy",
+  "category": "direct",
+  "turns": [
+   "Set the temperature in kitchen to 20."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the temperature in Kitchen to 20."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_temp@Aman-clean",
+  "category": "direct",
+  "turns": [
+   "Set the temperature in kitchen to 20."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the temperature in Kitchen to 20."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_temp@Aman-noisy",
+  "category": "direct",
+  "turns": [
+   "Set the temperature in 15-20."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the temperature in Kitchen to 20."
+  ],
+  "wer": 0.429,
+  "entities_ok": false
+ },
+ {
+  "id": "direct_decimal@Samantha-clean",
+  "category": "direct",
+  "turns": [
+   "Set bedroom to 23.5 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23.5
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set Bedroom to 23.5 degrees."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_decimal@Samantha-noisy",
+  "category": "direct",
+  "turns": [
+   "Step every into 23.5 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23.5
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set Bedroom to 23.5 degrees."
+  ],
+  "wer": 0.6,
+  "entities_ok": false
+ },
+ {
+  "id": "direct_decimal@Aman-clean",
+  "category": "direct",
+  "turns": [
+   "Set bedroom to 23.5 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23.5
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set Bedroom to 23.5 degrees."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_decimal@Aman-noisy",
+  "category": "direct",
+  "turns": [
+   "Start bedroom to 23.5 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23.5
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set Bedroom to 23.5 degrees."
+  ],
+  "wer": 0.2,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_on@Samantha-clean",
+  "category": "direct",
+  "turns": [
+   "Please switch device 3 on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Please switch device_3 on."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_on@Samantha-noisy",
+  "category": "direct",
+  "turns": [
+   "please switch device 3 on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Please switch device_3 on."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_on@Aman-clean",
+  "category": "direct",
+  "turns": [
+   "Please switch device 3 on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Please switch device_3 on."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "direct_on@Aman-noisy",
+  "category": "direct",
+  "turns": [
+   "Please switch device C on."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Please switch device_3 on."
+  ],
+  "wer": 0.2,
+  "entities_ok": false
+ },
+ {
+  "id": "entity_lower_loc@Samantha-clean",
+  "category": "entity",
+  "turns": [
+   "Set the temperature in the living room to 25."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "set the temperature in the living room to 25"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_lower_loc@Samantha-noisy",
+  "category": "entity",
+  "turns": [
+   "Set the temperature in the living room to 25."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "set the temperature in the living room to 25"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_lower_loc@Aman-clean",
+  "category": "entity",
+  "turns": [
+   "said the temperature in the living room to 25."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "set the temperature in the living room to 25"
+  ],
+  "wer": 0.111,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_lower_loc@Aman-noisy",
+  "category": "entity",
+  "turns": [
+   "Set the temperature in the living room to 25."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 25
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "set the temperature in the living room to 25"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_by_location@Samantha-clean",
+  "category": "entity",
+  "turns": [
+   "Turn on the bedroom device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on the bedroom device."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_by_location@Samantha-noisy",
+  "category": "entity",
+  "turns": [
+   "Turn on the bedroom device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on the bedroom device."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_by_location@Aman-clean",
+  "category": "entity",
+  "turns": [
+   "Turn on the bedroom device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on the bedroom device."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "entity_by_location@Aman-noisy",
+  "category": "entity",
+  "turns": [
+   "Turn on the bedroom device."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on the bedroom device."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "multi_two_on@Samantha-clean",
+  "category": "multi_op",
+  "turns": [
+   "Turn on device 2 and device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON",
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on device_2 and device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "multi_two_on@Samantha-noisy",
+  "category": "multi_op",
+  "turns": [
+   "Turn on device 2 and device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON",
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on device_2 and device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "multi_two_on@Aman-clean",
+  "category": "multi_op",
+  "turns": [
+   "Turn on device 2 and device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON",
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on device_2 and device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "multi_two_on@Aman-noisy",
+  "category": "multi_op",
+  "turns": [
+   "turn on device, even device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_2": "ON",
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Turn on device_2 and device_3."
+  ],
+  "wer": 0.286,
+  "entities_ok": false
+ },
+ {
+  "id": "cond_true@Samantha-clean",
+  "category": "conditional",
+  "turns": [
+   "If the kitchen is warmer than 23, turn on device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "If the kitchen is warmer than 23, turn on device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "cond_true@Samantha-noisy",
+  "category": "conditional",
+  "turns": [
+   "If the kitchen is warmer than 23, turn on Device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "If the kitchen is warmer than 23, turn on device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "cond_true@Aman-clean",
+  "category": "conditional",
+  "turns": [
+   "If the kitchen is warmer than 23, turn on device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "If the kitchen is warmer than 23, turn on device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "cond_true@Aman-noisy",
+  "category": "conditional",
+  "turns": [
+   "If the kitchen is warmer than 23, turn on device 3."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "If the kitchen is warmer than 23, turn on device_3."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "rel_cooler@Samantha-clean",
+  "category": "relative",
+  "turns": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "rel_cooler@Samantha-noisy",
+  "category": "relative",
+  "turns": [
+   "Make a kitchen 2 degrees cooler."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "wer": 0.167,
+  "entities_ok": true
+ },
+ {
+  "id": "rel_cooler@Aman-clean",
+  "category": "relative",
+  "turns": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "rel_cooler@Aman-noisy",
+  "category": "relative",
+  "turns": [
+   "made the kitchen to be greased cooler."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Make the kitchen 2 degrees cooler."
+  ],
+  "wer": 0.667,
+  "entities_ok": false
+ },
+ {
+  "id": "refuse_high@Samantha-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_high@Samantha-noisy",
+  "category": "refusal",
+  "turns": [
+   "Stretch the bedroom to 35 degrees."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "wer": 0.167,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_high@Aman-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_high@Aman-noisy",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 35 degrees."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_30@Samantha-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 30."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 30
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 30."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_30@Samantha-noisy",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 30."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 30
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 30."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_30@Aman-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the bedroom to 30."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 30
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 30."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_30@Aman-noisy",
+  "category": "refusal",
+  "turns": [
+   "Start the bedroom to 30."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 30
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 30."
+  ],
+  "wer": 0.2,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_18@Samantha-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the living room to 18."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 18
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the living room to 18."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_18@Samantha-noisy",
+  "category": "refusal",
+  "turns": [
+   "Set 11 range to 18"
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 18
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the living room to 18."
+  ],
+  "wer": 0.5,
+  "entities_ok": false
+ },
+ {
+  "id": "refuse_boundary_18@Aman-clean",
+  "category": "refusal",
+  "turns": [
+   "Set the living room to 18."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 18
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the living room to 18."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "refuse_boundary_18@Aman-noisy",
+  "category": "refusal",
+  "turns": [
+   "Set the living room to 18."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 18
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the living room to 18."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "mixed_range@Samantha-clean",
+  "category": "mixed",
+  "turns": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "mixed_range@Samantha-noisy",
+  "category": "mixed",
+  "turns": [
+   "Set the deadline to 19 and the kitchen to 31."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "wer": 0.1,
+  "entities_ok": false
+ },
+ {
+  "id": "mixed_range@Aman-clean",
+  "category": "mixed",
+  "turns": [
+   "Set the bedroom to 19 in the kitchen to 31."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "wer": 0.1,
+  "entities_ok": true
+ },
+ {
+  "id": "mixed_range@Aman-noisy",
+  "category": "mixed",
+  "turns": [
+   "Tap the bedroom to 19 in the kitchen to 31."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 19
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the bedroom to 19 and the kitchen to 31."
+  ],
+  "wer": 0.2,
+  "entities_ok": true
+ },
+ {
+  "id": "missing_location@Samantha-clean",
+  "category": "not_found",
+  "turns": [
+   "Set the garage to 21."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the garage to 21."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "missing_location@Samantha-noisy",
+  "category": "not_found",
+  "turns": [
+   "Set the garage to 21."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the garage to 21."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "missing_location@Aman-clean",
+  "category": "not_found",
+  "turns": [
+   "Set the garage to 21."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the garage to 21."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "missing_location@Aman-noisy",
+  "category": "not_found",
+  "turns": [
+   "Set the garage to 21."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": "",
+  "spoken": [
+   "Set the garage to 21."
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "read_temp@Samantha-clean",
+  "category": "read",
+  "turns": [
+   "What's the temperature in the bedroom?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "20"
+   ]
+  ],
+  "reply_forbid": "",
+  "spoken": [
+   "What's the temperature in the bedroom?"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "read_temp@Samantha-noisy",
+  "category": "read",
+  "turns": [
+   "What's the temperature in the bedroom?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "20"
+   ]
+  ],
+  "reply_forbid": "",
+  "spoken": [
+   "What's the temperature in the bedroom?"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "read_temp@Aman-clean",
+  "category": "read",
+  "turns": [
+   "What's the temperature in the bedroom?"
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "20"
+   ]
+  ],
+  "reply_forbid": "",
+  "spoken": [
+   "What's the temperature in the bedroom?"
+  ],
+  "wer": 0.0,
+  "entities_ok": true
+ },
+ {
+  "id": "read_temp@Aman-noisy",
+  "category": "read",
+  "turns": [
+   "Watch the temperature in the bedroom."
+  ],
+  "expect_state": {},
+  "reply_any_of": [
+   [
+    "20"
+   ]
+  ],
+  "reply_forbid": "",
+  "spoken": [
+   "What's the temperature in the bedroom?"
+  ],
+  "wer": 0.167,
+  "entities_ok": true
+ }
+]

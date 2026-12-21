@@ -20,7 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_cases(path: Path) -> list[Case]:
-  return [Case(**c) for c in json.loads(path.read_text())]
+  known = Case.__dataclass_fields__.keys()  # spoken cases carry extra fields
+  return [
+      Case(**{k: v for k, v in c.items() if k in known})
+      for c in json.loads(path.read_text())
+  ]
 
 
 async def main():
