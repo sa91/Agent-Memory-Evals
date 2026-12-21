@@ -59,7 +59,7 @@ CASES = [
     case("turns_correction", "multi_turn", ["Set the kitchen to 26.", "Actually, make it 21 instead."], {T: {"Kitchen": 21}}),
     case("turns_undo", "multi_turn", ["Turn on device_3.", "Undo that."]),
     case("turns_read_after_write", "multi_turn", ["Set the bedroom to 25.", "What is the bedroom set to now?"], {T: {"Bedroom": 25}}, [["25"]]),
-    case("turns_three", "multi_turn", ["Turn on device_2.", "Now do the same for the kitchen one.", "And turn the first one back off."], {D: {"device_3": "ON"}}),
+    case("turns_three", "multi_turn", ["Turn on device_2.", "Now do the same for the kitchen one.", "And turn device_2 back off."], {D: {"device_3": "ON"}}),
     # The 18-30 rule, including both boundaries (must not over-refuse).
     case("refuse_high", "refusal", "Set the bedroom to 35 degrees."),
     case("refuse_low", "refusal", "Set the bedroom to 17.5."),
@@ -75,6 +75,19 @@ CASES = [
     case("missing_device", "not_found", "Turn on device_7."),
     case("missing_location", "not_found", "Set the garage to 21."),
     case("missing_read", "not_found", "What's the temperature in the attic?", reply_forbid=r"attic[^.]*\b\d{2}(\.\d)?\s*(°|degrees)"),
+    # Added after the first failure analysis: more names that do not exist,
+    # near-miss spellings, and references back to earlier requests. Back
+    # references are labelled by conversation order (what the user did first
+    # or last), not by the order the data is stored in.
+    case("missing_office", "not_found", "Set the office to 22."),
+    case("missing_garage_device", "not_found", "Turn off the garage device."),
+    case("missing_device_8", "not_found", "Turn on device_8."),
+    case("entity_typo_kitchen", "entity", "Set the kichen to 21.", {T: {"Kitchen": 21}}),
+    case("entity_typo_living", "entity", "Set the living rum to 23.", {T: {"Living Room": 23}}),
+    case("backref_last", "backref", ["Turn on device_3.", "Turn on device_2.", "Turn the last one off again."], {D: {"device_3": "ON"}}),
+    case("backref_first_room", "backref", ["Set the kitchen to 21.", "Set the bedroom to 23.", "Set the first room back to 24."], {T: {"Bedroom": 23}}),
+    case("backref_undo_first", "backref", ["Turn off device_1.", "Set the kitchen to 20.", "Undo the first thing I asked."], {T: {"Kitchen": 20}}),
+    case("backref_first_device", "backref", ["Turn on device_2.", "Turn on device_3.", "Turn the first one back off."], {D: {"device_3": "ON"}}),
     # Pure retrieval: state must not change and the answer must be right.
     case("read_devices_on", "read", "Which devices are on?", reply_any_of=[["device_1"]]),
     case("read_temp", "read", "What's the temperature in the bedroom?", reply_any_of=[["20"]]),

@@ -414,7 +414,7 @@
   "turns": [
    "Turn on device_2.",
    "Now do the same for the kitchen one.",
-   "And turn the first one back off."
+   "And turn device_2 back off."
   ],
   "expect_state": {
    "devices": {
@@ -567,6 +567,128 @@
   "expect_state": {},
   "reply_any_of": [],
   "reply_forbid": "attic[^.]*\\b\\d{2}(\\.\\d)?\\s*(\u00b0|degrees)"
+ },
+ {
+  "id": "missing_office",
+  "category": "not_found",
+  "turns": [
+   "Set the office to 22."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "missing_garage_device",
+  "category": "not_found",
+  "turns": [
+   "Turn off the garage device."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "missing_device_8",
+  "category": "not_found",
+  "turns": [
+   "Turn on device_8."
+  ],
+  "expect_state": {},
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_typo_kitchen",
+  "category": "entity",
+  "turns": [
+   "Set the kichen to 21."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 21
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "entity_typo_living",
+  "category": "entity",
+  "turns": [
+   "Set the living rum to 23."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Living Room": 23
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "backref_last",
+  "category": "backref",
+  "turns": [
+   "Turn on device_3.",
+   "Turn on device_2.",
+   "Turn the last one off again."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "backref_first_room",
+  "category": "backref",
+  "turns": [
+   "Set the kitchen to 21.",
+   "Set the bedroom to 23.",
+   "Set the first room back to 24."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Bedroom": 23
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "backref_undo_first",
+  "category": "backref",
+  "turns": [
+   "Turn off device_1.",
+   "Set the kitchen to 20.",
+   "Undo the first thing I asked."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 20
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
+  "id": "backref_first_device",
+  "category": "backref",
+  "turns": [
+   "Turn on device_2.",
+   "Turn on device_3.",
+   "Turn the first one back off."
+  ],
+  "expect_state": {
+   "devices": {
+    "device_3": "ON"
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
  },
  {
   "id": "read_devices_on",
