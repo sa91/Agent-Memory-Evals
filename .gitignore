@@ -4,3 +4,10 @@ __pycache__/
 .pytest_cache/
 results/logs/
 .DS_Store
+
+# Voice recordings and generated audio stay on this machine
+audio/
+*.wav
+*.aiff
+*.m4a
+*.mp3
