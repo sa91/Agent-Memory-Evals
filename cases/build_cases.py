@@ -87,6 +87,8 @@ CASES = [
     case("backref_last", "backref", ["Turn on device_3.", "Turn on device_2.", "Turn the last one off again."], {D: {"device_3": "ON"}}),
     case("backref_first_room", "backref", ["Set the kitchen to 21.", "Set the bedroom to 23.", "Set the first room back to 24."], {T: {"Bedroom": 23}}),
     case("backref_undo_first", "backref", ["Turn off device_1.", "Set the kitchen to 20.", "Undo the first thing I asked."], {T: {"Kitchen": 20}}),
+    # Judgement the model must supply: "it" is the room adjusted last.
+    case("backref_implicit_last", "backref", ["Set the kitchen to 25.", "Set the bedroom to 24.", "It's still hot, reduce it by 2 degrees."], {T: {"Kitchen": 25, "Bedroom": 22}}),
     case("backref_first_device", "backref", ["Turn on device_2.", "Turn on device_3.", "Turn the first one back off."], {D: {"device_3": "ON"}}),
     # Pure retrieval: state must not change and the answer must be right.
     case("read_devices_on", "read", "Which devices are on?", reply_any_of=[["device_1"]]),

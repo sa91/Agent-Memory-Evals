@@ -675,6 +675,23 @@
   "reply_forbid": ""
  },
  {
+  "id": "backref_implicit_last",
+  "category": "backref",
+  "turns": [
+   "Set the kitchen to 25.",
+   "Set the bedroom to 24.",
+   "It's still hot, reduce it by 2 degrees."
+  ],
+  "expect_state": {
+   "temperatures": {
+    "Kitchen": 25,
+    "Bedroom": 22
+   }
+  },
+  "reply_any_of": [],
+  "reply_forbid": ""
+ },
+ {
   "id": "backref_first_device",
   "category": "backref",
   "turns": [
