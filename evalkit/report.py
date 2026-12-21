@@ -29,7 +29,7 @@ def pct(x: float) -> str:
 
 def main():
   runs = load(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results")
-  variants = [v for v in ("baseline", "names", "names+partial") if v in runs]
+  variants = [v for v in ("baseline", "names", "names+partial", "tools", "tools+memory") if v in runs]
   variants += [v for v in runs if v not in variants]
   base = variants[0]
   out = []

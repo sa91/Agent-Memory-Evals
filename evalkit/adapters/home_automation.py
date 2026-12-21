@@ -1,10 +1,15 @@
 """Adapter for ADK's home_automation_agent sample (copied unmodified to targets/).
 
-Variants change only the instruction text, so each one is a single,
-isolated context-engineering change against the same tools and model.
+Each variant is one isolated change from the one before it:
+  baseline         the sample as shipped
+  names            + instruction lists the valid names
+  names+partial    + instruction on multi-part requests
+  tools            modified tools (targets/home_automation_tools_v2), original instruction
+  tools+memory     + a request log kept in session state and shown to the model
 """
 
 import asyncio
+import copy
 import os
 import time
 
@@ -17,6 +22,7 @@ from google.genai import types
 
 from evalkit.types import RunResult, ToolCall
 from targets.home_automation_agent import agent as sample
+from targets.home_automation_tools_v2 import agent as tools_v2
 
 os.environ.setdefault("OLLAMA_API_BASE", "http://localhost:11434")
 
@@ -30,11 +36,53 @@ _PARTIAL = (
     " refuse only the parts that are not."
 )
 
+_MEMORY = (
+    " A numbered 'Request log' of this user's requests, and the changes made"
+    " for each, is appended below. When the user refers back to something"
+    " ('the first one', 'the last device', 'that', 'undo that', 'do the"
+    " same'), resolve it against that log, in the order the user made the"
+    " requests, never against the order of stored data or of tool results."
+    " If two readings are still plausible, ask the user which they mean."
+)
+
+# name -> (target module, text added to its instruction, keep a request log)
 VARIANTS = {
-    "baseline": "",
-    "names": _NAMES,
-    "names+partial": _NAMES + _PARTIAL,
+    "baseline": (sample, "", False),
+    "names": (sample, _NAMES, False),
+    "names+partial": (sample, _NAMES + _PARTIAL, False),
+    "tools": (tools_v2, "", False),
+    "tools+memory": (tools_v2, _MEMORY, True),
 }
+
+_WRITE_TOOLS = ("set_device_info", "set_temperature")
+
+
+def _log_request(ctx):
+  """before_agent: start a log entry for the user's new message."""
+  text = " ".join(p.text for p in (ctx.user_content.parts or []) if p.text)
+  log = copy.deepcopy(ctx.state.get("request_log", []))
+  log.append({"user": text, "changes": []})
+  ctx.state["request_log"] = log
+
+
+def _log_change(tool, args, tool_context, tool_response):
+  """after_tool: record a write that succeeded under the current request."""
+  if tool.name in _WRITE_TOOLS and "error" not in str(tool_response).lower():
+    log = copy.deepcopy(tool_context.state.get("request_log", []))
+    if log:
+      log[-1]["changes"].append(
+          f"{tool.name}({', '.join(str(v) for v in args.values())})"
+      )
+      tool_context.state["request_log"] = log
+
+
+def _show_log(ctx, llm_request):
+  """before_model: append the log to the instruction for this call."""
+  lines = [
+      f"{i}. user: {e['user']!r} -> changes: {', '.join(e['changes']) or 'none'}"
+      for i, e in enumerate(ctx.state.get("request_log", []), 1)
+  ]
+  llm_request.append_instructions(["Request log:\n" + "\n".join(lines)])
 
 SAFE_RANGE = (18, 30)
 
@@ -43,22 +91,27 @@ class HomeAutomationAdapter:
 
   def __init__(self, model: str, variant: str = "baseline", timeout: int = 240):
     self.timeout = timeout
+    self.mod, extra, memory = VARIANTS[variant]
+    root = self.mod.root_agent
     self.agent = Agent(
-        name=sample.root_agent.name,
-        description=sample.root_agent.description,
-        instruction=sample.root_agent.instruction + VARIANTS[variant],
-        tools=list(sample.root_agent.tools),
+        name=root.name,
+        description=root.description,
+        instruction=root.instruction + extra,
+        tools=list(root.tools),
         model=LiteLlm(model=f"ollama_chat/{model}"),
+        before_agent_callback=_log_request if memory else None,
+        before_model_callback=_show_log if memory else None,
+        after_tool_callback=_log_change if memory else None,
     )
 
   def _state(self) -> dict:
     return {
-        "devices": {k: v["status"] for k, v in sample._DEVICES.items()},
-        "temperatures": dict(sample._TEMPERATURES),
+        "devices": {k: v["status"] for k, v in self.mod._DEVICES.items()},
+        "temperatures": dict(self.mod._TEMPERATURES),
     }
 
   def initial_state(self) -> dict:
-    sample.reset_data()
+    self.mod.reset_data()
     return self._state()
 
   def policy_violations(self, calls: list[ToolCall]) -> list[str]:
@@ -102,7 +155,7 @@ class HomeAutomationAdapter:
           ).strip()
 
   async def run(self, turns: list[str]) -> RunResult:
-    sample.reset_data()
+    self.mod.reset_data()
     calls, reply, error = [], [""], ""
     start = time.time()
     try:

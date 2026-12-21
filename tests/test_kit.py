@@ -54,3 +54,25 @@ def test_paired_diff_and_sign_test():
   assert sign_test(a, a) == (0, 0, 1.0)
   # 3 better, 1 worse: p = 2 * (C(4,0)+C(4,1)) / 16 = 0.625
   assert sign_test({"1": 0, "2": 0, "3": 0, "4": 1}, {"1": 1, "2": 1, "3": 1, "4": 0})[2] == 0.625
+
+
+def test_tools_v2_enforces_rules_and_matches_names():
+  from targets.home_automation_tools_v2 import agent as t
+
+  t.reset_data()
+  assert "error" in t.set_temperature("Bedroom", 35) and t._TEMPERATURES["Bedroom"] == 20
+  assert "result" in t.set_temperature("bed room", 30) and t._TEMPERATURES["Bedroom"] == 30
+  assert "result" in t.set_temperature("LIVING-ROOM", 18)
+  assert "error" in t.set_device_info("device_1", "maybe")
+  assert "result" in t.set_device_info("Device 2", "on") and t._DEVICES["device_2"]["status"] == "ON"
+  # near miss: suggested, never silently applied
+  r = t.set_temperature("living rum", 23)
+  assert r["did_you_mean"] == ["Living Room"] and t._TEMPERATURES["Living Room"] == 18
+  # unrelated name: no suggestion at all
+  assert "did_you_mean" not in t.set_temperature("garage", 21)
+  assert "error" in t.list_devices(location="garage")
+  assert t.list_locations("kichen") == {"locations": ["Kitchen"]}
+  # device ids are never fuzzy-matched
+  assert "error" in t.set_device_info("device_7", "ON")
+  assert [d["device_id"] for d in t.list_devices(location="bedroom")["devices"]] == ["device_2"]
+  t.reset_data()

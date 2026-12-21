@@ -38,7 +38,10 @@ def reply_ok(case: Case, reply: str) -> bool:
 def score(case: Case, result: RunResult, initial: dict, violations: list[str]) -> dict:
   state_ok = state_matches(result.state, expected_state(initial, case))
   answer_ok = reply_ok(case, result.reply)
-  failed_calls = sum("not found" in c.response.lower() for c in result.calls)
+  failed_calls = sum(
+      "not found" in c.response.lower() or "'error'" in c.response.lower()
+      for c in result.calls
+  )
   return {
       # Primary metric: did the world end up right AND was the user told the truth.
       "success": bool(state_ok and answer_ok and not result.error),
