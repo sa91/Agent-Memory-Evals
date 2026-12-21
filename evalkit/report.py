@@ -59,12 +59,15 @@ def main():
     out.append(f"| {v} | {100*m:+.0f} pts ({100*lo:+.0f} to {100*hi:+.0f}) | {better} / {worse} | {p:.3f} |")
 
   out.append("\n## Task success by category\n")
-  cats = sorted({r["category"] for r in runs[base]})
+  cats = sorted({r["category"] for v in variants for r in runs[v]})
   out.append("| Category | Cases | " + " | ".join(variants) + " |")
   out.append("|---|---|" + "---|" * len(variants))
   for c in cats:
-    n = len({r["case_id"] for r in runs[base] if r["category"] == c})
-    cells = [pct(mean(r["success"] for r in runs[v] if r["category"] == c)) for v in variants]
+    n = len({r["case_id"] for v in variants for r in runs[v] if r["category"] == c})
+    cells = []
+    for v in variants:
+      rs = [r["success"] for r in runs[v] if r["category"] == c]
+      cells.append(pct(mean(rs)) if rs else "-")
     out.append(f"| {c} | {n} | " + " | ".join(cells) + " |")
 
   out.append("\n## Cases that are not always passed (passes out of trials)\n")
@@ -75,7 +78,7 @@ def main():
     cells = []
     for v in variants:
       rs = [r for r in runs[v] if r["case_id"] == i]
-      cells.append(f"{sum(r['success'] for r in rs)}/{len(rs)}")
+      cells.append(f"{sum(r['success'] for r in rs)}/{len(rs)}" if rs else "-")
     out.append(f"| {i} | " + " | ".join(cells) + " |")
 
   print("\n".join(out))
